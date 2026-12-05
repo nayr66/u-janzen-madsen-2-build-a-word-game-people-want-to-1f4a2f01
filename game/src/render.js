@@ -38,8 +38,8 @@ function panel(ctx, x, y, w, h) {
 }
 
 function fusePips(ctx, cx, y, left, scale = 1) {
-  const r = 5 * scale;
-  const gap = 14 * scale;
+  const r = 6 * scale;
+  const gap = 16 * scale;
   for (let i = 0; i < FUSE_MAX; i += 1) {
     const x = cx + (i - (FUSE_MAX - 1) / 2) * gap;
     ctx.fillStyle = i < left
@@ -66,7 +66,7 @@ function drawTile(ctx, run, i) {
   ctx.fill();
   ctx.stroke();
   text(ctx, letter, x + RACK.tileW / 2, y + 36, 52, dead ? COLORS.deadInk : COLORS.tileInk);
-  text(ctx, String(LETTER_VALUE[letter]), x + RACK.tileW - 14, y + RACK.tileH - 14, 16, dead ? COLORS.deadInk : '#7a6a45');
+  text(ctx, String(LETTER_VALUE[letter]), x + RACK.tileW - 14, y + RACK.tileH - 14, 18, dead ? COLORS.deadInk : '#7a6a45');
   if (dead) {
     ctx.strokeStyle = COLORS.deadX;
     ctx.lineWidth = 6;
@@ -80,7 +80,7 @@ function drawTile(ctx, run, i) {
     fusePips(ctx, x + RACK.tileW / 2, y + RACK.tileH - 16, run.fuses[letter]);
   }
   if (picked) {
-    text(ctx, String(pickedAt + 1), x + 14, y + 14, 16, COLORS.tileInk);
+    text(ctx, String(pickedAt + 1), x + 14, y + 14, 18, COLORS.tileInk);
   }
 }
 
@@ -88,12 +88,12 @@ function drawAlphabetStrip(ctx, run) {
   const w = 32;
   const total = ALPHABET.length * w;
   const x0 = (FIELD.width - total) / 2;
-  text(ctx, 'LETTER FUSES — 3 USES EACH, THEN DEAD', FIELD.width / 2, 92, 15, COLORS.dim);
+  text(ctx, 'LETTER FUSES — 3 USES EACH, THEN DEAD', FIELD.width / 2, 92, 17, COLORS.dim);
   ALPHABET.forEach((letter, i) => {
     const cx = x0 + i * w + w / 2;
     const left = run.fuses[letter];
-    text(ctx, letter, cx, 116, 20, left > 0 ? COLORS.ink : COLORS.deadInk);
-    fusePips(ctx, cx, 136, left, 0.62);
+    text(ctx, letter, cx, 116, 24, left > 0 ? COLORS.ink : COLORS.deadInk);
+    fusePips(ctx, cx, 136, left, 0.8);
     if (left <= 0) {
       ctx.strokeStyle = COLORS.deadX;
       ctx.lineWidth = 3;
@@ -140,7 +140,7 @@ function drawPlay(ctx, run) {
   const word = currentWord(run);
   if (word.length > 0) {
     text(ctx, word, FIELD.width / 2, 196, 64, COLORS.ink);
-    text(ctx, `worth ${wordScore(word)}`, FIELD.width / 2, 238, 22, COLORS.accent);
+    text(ctx, `worth ${wordScore(word)}`, FIELD.width / 2, 238, 24, COLORS.accent);
   } else {
     text(ctx, 'type or tap letters to build a word', FIELD.width / 2, 200, 26, COLORS.dim, 'center', 400);
   }
@@ -159,7 +159,7 @@ function drawPlay(ctx, run) {
   drawButtons(ctx, run);
   if (run.history.length > 0) {
     const recent = run.history.slice(0, 2).map((h) => `${h.word} +${h.points}`).join('  ·  ');
-    text(ctx, recent, 24, 492, 17, COLORS.dim, 'left', 400);
+    text(ctx, recent, 24, 492, 20, COLORS.dim, 'left', 400);
   }
 }
 
@@ -195,7 +195,7 @@ function drawOver(ctx, run) {
   const dead = ALPHABET.filter((l) => run.fuses[l] <= 0);
   text(ctx, dead.length > 0 ? `letters killed: ${dead.join(' ')}` : 'no letters died', FIELD.width / 2, 288, 24, COLORS.bad, 'center', 400);
   const recent = run.history.slice(0, 6).map((h) => `${h.word} +${h.points}`).join('   ·   ');
-  if (recent) text(ctx, recent, FIELD.width / 2, 328, 20, COLORS.dim, 'center', 400);
+  if (recent) text(ctx, recent, FIELD.width / 2, 328, 22, COLORS.dim, 'center', 400);
   for (let i = 0; i < run.tiles.length; i += 1) drawTile(ctx, run, i);
   text(ctx, 'press R or tap to play again', FIELD.width / 2, 494, 26, COLORS.good);
 }

@@ -12,6 +12,23 @@ fab fad fan far fat fax fed fee fen few fib fig fin fir fit fix flu fly foe fog 
 gab gad gag gal gam gan gap gar gas gat gay gee gel gem gen geo get gig gin git gob god gol gom gon goo gor gos got
 had hag hah hai haj hal ham han hap har has hat hav haw hay haz hea heb hec hed hee hef heg heh hei hek hel hem hen heo hep her hes het heu hev hew hex hey
 ice icy ide ids ifs ill imp ina inc ind ine inf ing inh ini inj ink inl inm inn ino inp inq inr ins int inu inv inw inx iny inz ion
+jab jag jam jar jaw jay jet jib jig job jog jot joy jug jut
+keg ken kid kin kit
+lab lad lag lam lap law lay led leg let lid lie lip lit lob log loo lop lot low lug
+mad man map mar mat maw may men met mix mob mom moo mop mow mud mug mum
+nab nag nap nay net new nib nil nip nit nod nor not now nub nun nut
+oak oar oat odd ode off oft oil old one opt orb ore our out owe owl own
+pad pal pan pap par pat paw pay pea pee peg pen pep per pet pew pie pig pin pip pit pix ply pod poo pop pot pow pro pry pub pug pun pup pus put
+qat
+rad rag ram ran rap rat raw ray red ree ref reg rem rep res ret rev rib rid rig rim rip rob rod roe rot row rub rud rue rug rum run rut rye
+sad sag sap sat saw say sea see set sew sex she shy sib sic sin sip sir sis sit six ski sky sly sob sod son sop sot sow soy spa spy sub sue sum sun sup
+tab tad tag tan tap tar tat tax tea ted tee ten the tho thy tic tie tig til tim tin tip tis tit tod toe tog tom ton too top tor tot tow toy tub tug tum tun tup tur tut tux two
+udo ufo ugh uke umm ump una uni uno uns unt urn use ute
+van var vas vat vet vex via vie vim vin vip vis
+wad wag wah wal wan war was wat wax way web wed wee wet who why wig win wis wit wiz woe wok won woo wop wot wow
+xis
+yah yak yam yan yap yar yat yaw yay yep yes yet yew yin yip yon you
+zag zap zed zee zen zig zip zit zoo
 `;
 
 const LONG_WORDS = `
